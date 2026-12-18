@@ -1,4 +1,4 @@
-
+import os
 import sqlite3
 import hashlib
 import secrets
@@ -12,9 +12,8 @@ app = FastAPI(title="AI 팀 협업 도우미")
 
 app.add_middleware(
     SessionMiddleware,
-    secret_key="change-this-secret-before-deployment"
+    secret_key=os.environ.get("SESSION_SECRET", "local-development-secret")
 )
-
 DB_NAME = "database.db"
 
 
